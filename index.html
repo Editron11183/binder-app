@@ -320,6 +320,7 @@
       <button class="tab-btn active" data-tab="music">Music</button>
       <button class="tab-btn" data-tab="sfx">SFX</button>
       <button class="tab-btn" data-tab="ai-music">AI Soundtracks</button>
+      <button class="tab-btn" data-tab="ai-music-2">AI tracks 2</button>
       <button class="tab-btn" data-tab="ai-voice">AI Voices</button>
     </div>
 
@@ -369,9 +370,12 @@
     'music':    { prefix:'BB-',  unit:'TRACK',      drop:'DROP MP3 OR WAV FILES HERE',  empty:'No tracks yet — drop MP3 or WAV files above to begin.' },
     'sfx':      { prefix:'SFX-', unit:'EFFECT',     drop:'DROP SFX FILES HERE',         empty:'No sound effects yet — drop MP3 or WAV files above to begin.' },
     'ai-music': { prefix:'AIS-', unit:'SOUNDTRACK', drop:'DROP AI SOUNDTRACKS HERE',    empty:'No AI soundtracks yet — drop your Stable Audio exports above.' },
+    'ai-music-2': { prefix:'AIS2-', unit:'TRACK',    drop:'DROP AI TRACKS 2 FILES HERE', empty:'No AI tracks 2 yet — drop MP3 or WAV files above to begin.' },
     'ai-voice': { prefix:'AIV-', unit:'VOICE',      drop:'DROP AI VOICE FILES HERE',    empty:'No AI voices yet — pick a group, then drop files above.' }
   };
   const VOICE_GROUPS = ['Design & Content', 'Voice Agents'];
+  // AI tracks 2: genre sections, in this order. Entries with no known genre fall into Other.
+  const AIS2_GENRES = ['Hip Hop', 'Jazz Hip Hop', 'Jazz', 'Drill', 'Trap', 'Drum and Bass', 'Jazz Drum and Bass', 'EDM', 'Pop'];
   let voiceUploadGroup = VOICE_GROUPS[0];
   const collapsedCategories = new Set();
   let currentAudio = null;
@@ -1021,6 +1025,7 @@
   function groupingFor(tab){
     if(tab === 'sfx') return { order: SFX_CATEGORIES.map(c => c.name).concat(['Other']), of: t => categorizeSfx(t.title) };
     if(tab === 'ai-voice') return { order: VOICE_GROUPS, of: voiceGroupOf };
+    if(tab === 'ai-music-2') return { order: AIS2_GENRES.concat(['Other']), of: t => AIS2_GENRES.includes(t.genre) ? t.genre : 'Other' };
     return null;
   }
 
