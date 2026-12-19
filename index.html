@@ -1021,10 +1021,11 @@
     return VOICE_GROUPS.includes(track.group) ? track.group : VOICE_GROUPS[0];
   }
 
-  // Tabs that render as collapsible groups. Music and AI Soundtracks stay flat.
+  // Tabs that render as collapsible groups. Music stays flat.
   function groupingFor(tab){
     if(tab === 'sfx') return { order: SFX_CATEGORIES.map(c => c.name).concat(['Other']), of: t => categorizeSfx(t.title) };
     if(tab === 'ai-voice') return { order: VOICE_GROUPS, of: voiceGroupOf };
+    if(tab === 'ai-music') return { order: AIS2_GENRES.concat(['Other']), of: t => AIS2_GENRES.includes(t.genre) ? t.genre : 'Other' };
     if(tab === 'ai-music-2') return { order: AIS2_GENRES.concat(['Other']), of: t => AIS2_GENRES.includes(t.genre) ? t.genre : 'Other' };
     return null;
   }
