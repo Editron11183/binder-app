@@ -321,6 +321,7 @@
       <button class="tab-btn" data-tab="sfx">SFX</button>
       <button class="tab-btn" data-tab="ai-music">AI Soundtracks</button>
       <button class="tab-btn" data-tab="ai-music-2">AI tracks 2</button>
+      <button class="tab-btn" data-tab="ai-music-3">AI tracks 3</button>
       <button class="tab-btn" data-tab="ai-voice">AI Voices</button>
     </div>
 
@@ -371,6 +372,7 @@
     'sfx':      { prefix:'SFX-', unit:'EFFECT',     drop:'DROP SFX FILES HERE',         empty:'No sound effects yet — drop MP3 or WAV files above to begin.' },
     'ai-music': { prefix:'AIS-', unit:'SOUNDTRACK', drop:'DROP AI SOUNDTRACKS HERE',    empty:'No AI soundtracks yet — drop your Stable Audio exports above.' },
     'ai-music-2': { prefix:'AIS2-', unit:'TRACK',    drop:'DROP AI TRACKS 2 FILES HERE', empty:'No AI tracks 2 yet — drop MP3 or WAV files above to begin.' },
+    'ai-music-3': { prefix:'AIS3-', unit:'TRACK',    drop:'DROP AI TRACKS 3 FILES HERE', empty:'No AI tracks 3 yet — drop MP3 or WAV files above to begin.' },
     'ai-voice': { prefix:'AIV-', unit:'VOICE',      drop:'DROP AI VOICE FILES HERE',    empty:'No AI voices yet — pick a group, then drop files above.' }
   };
   const VOICE_GROUPS = ['Design & Content', 'Voice Agents'];
@@ -1027,6 +1029,7 @@
     if(tab === 'ai-voice') return { order: VOICE_GROUPS, of: voiceGroupOf };
     if(tab === 'ai-music') return { order: AIS2_GENRES.concat(['Other']), of: t => AIS2_GENRES.includes(t.genre) ? t.genre : 'Other' };
     if(tab === 'ai-music-2') return { order: AIS2_GENRES.concat(['Other']), of: t => AIS2_GENRES.includes(t.genre) ? t.genre : 'Other' };
+    if(tab === 'ai-music-3') return { order: AIS2_GENRES.concat(['Other']), of: t => AIS2_GENRES.includes(t.genre) ? t.genre : 'Other' };
     return null;
   }
 
