@@ -256,6 +256,10 @@
   .waveform{ display:flex; align-items:center; justify-content:center; gap:2px; height:24px; width:60px; cursor:pointer; }
   .waveform .bar{ width:3px; min-height:3px; background:var(--accent-2); border-radius:1px; height:4px; }
 
+  .license-note{
+    margin: 0 0 12px; padding: 10px 14px; border: 1px solid #c98a1a; border-radius: 6px;
+    background: rgba(201,138,26,0.12); color: inherit; font-size: 13px; line-height: 1.4;
+  }
   .empty-state{
     text-align:center; padding:60px 20px; color:var(--text-faint);
     font-family:var(--mono); font-size:12px; letter-spacing:0.04em;
@@ -324,6 +328,8 @@
       <button class="tab-btn" data-tab="ai-music-3">AI tracks 3</button>
       <button class="tab-btn" data-tab="ai-music-4">AI tracks 4</button>
       <button class="tab-btn" data-tab="ai-music-5">AI tracks 5</button>
+      <button class="tab-btn" data-tab="ai-afrobeats-11labs">AI Afrobeats 11 Labs</button>
+      <button class="tab-btn" data-tab="elevenlabs-beats">11 Labs Beats</button>
       <button class="tab-btn" data-tab="ai-voice">AI Voices</button>
     </div>
 
@@ -353,6 +359,7 @@
     <div class="list-head">
       <span>Code</span><span>Title</span><span></span><span>Size</span><span>Added</span><span></span>
     </div>
+    <div class="license-note" id="licenseNote" style="display:none;"></div>
     <div id="trackList"></div>
     <div class="empty-state" id="emptyState" style="display:none;">No tracks yet — drop MP3 or WAV files above to begin.</div>
   </div>
@@ -377,6 +384,8 @@
     'ai-music-3': { prefix:'AIS3-', unit:'TRACK',    drop:'DROP AI TRACKS 3 FILES HERE', empty:'No AI tracks 3 yet — drop MP3 or WAV files above to begin.' },
     'ai-music-4': { prefix:'AIS3-', unit:'TRACK',    drop:'DROP AI TRACKS 4 FILES HERE', empty:'No AI tracks 4 yet — drop MP3 or WAV files above to begin.' },
     'ai-music-5': { prefix:'AIS3-', unit:'TRACK',    drop:'DROP AI TRACKS 5 FILES HERE', empty:'No AI tracks 5 yet — drop MP3 or WAV files above to begin.' },
+    'ai-afrobeats-11labs': { prefix:'EL-', unit:'TRACK', drop:'DROP AI AFROBEATS 11 LABS FILES HERE', empty:'No AI Afrobeats 11 Labs tracks yet — drop MP3 or WAV files above to begin.', note:'Licensing: ElevenLabs Music — video, online and streaming use only. NOT licensed for radio or broadcast use.' },
+    'elevenlabs-beats': { prefix:'EL-', unit:'TRACK', drop:'DROP 11 LABS BEATS FILES HERE', empty:'No 11 Labs Beats yet — drop MP3 or WAV files above to begin.', note:'Licensing: ElevenLabs Music — video, online and streaming use only. NOT licensed for radio or broadcast use.' },
     'ai-voice': { prefix:'AIV-', unit:'VOICE',      drop:'DROP AI VOICE FILES HERE',    empty:'No AI voices yet — pick a group, then drop files above.' }
   };
   const VOICE_GROUPS = ['Design & Content', 'Voice Agents'];
@@ -1031,6 +1040,13 @@
     return VOICE_GROUPS.includes(track.group) ? track.group : VOICE_GROUPS[0];
   }
 
+  // Genre sections for the ElevenLabs tabs, in order of first appearance (code order).
+  function genreOrderFor(tab){
+    const seen = [];
+    ((manifest && manifest.tracks) || []).filter(t => t.type === tab).sort((a,b) => a.code.localeCompare(b.code))
+      .forEach(t => { const g = t.genre || 'Other'; if(!seen.includes(g)) seen.push(g); });
+    return seen;
+  }
   // Tabs that render as collapsible groups. Music stays flat.
   function groupingFor(tab){
     if(tab === 'sfx') return { order: SFX_CATEGORIES.map(c => c.name).concat(['Other']), of: t => categorizeSfx(t.title) };
@@ -1040,6 +1056,8 @@
     if(tab === 'ai-music-3') return { order: AIS2_GENRES.concat(['Other']), of: t => AIS2_GENRES.includes(t.genre) ? t.genre : 'Other' };
     if(tab === 'ai-music-4') return { order: AIS4_GENRES.concat(['Other']), of: t => AIS4_GENRES.includes(t.genre) ? t.genre : 'Other' };
     if(tab === 'ai-music-5') return { order: AIS5_GENRES.concat(['Other']), of: t => AIS5_GENRES.includes(t.genre) ? t.genre : 'Other' };
+    // ElevenLabs tabs: one collapsible section per genre, in order of first appearance (code order).
+    if(tab === 'ai-afrobeats-11labs' || tab === 'elevenlabs-beats') return { order: genreOrderFor(tab), of: t => t.genre || 'Other' };
     return null;
   }
 
@@ -1049,6 +1067,8 @@
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     $('dropzone').querySelector('.dz-title').textContent = TABS[tab].drop;
     $('voiceTarget').style.display = tab === 'ai-voice' ? 'flex' : 'none';
+    $('licenseNote').textContent = TABS[tab].note || '';
+    $('licenseNote').style.display = TABS[tab].note ? 'block' : 'none';
     $('searchInput').value = '';
     renderTracks();
     updateCounter();
