@@ -323,6 +323,7 @@
       <button class="tab-btn" data-tab="ai-music-2">AI tracks 2</button>
       <button class="tab-btn" data-tab="ai-music-3">AI tracks 3</button>
       <button class="tab-btn" data-tab="ai-music-4">AI tracks 4</button>
+      <button class="tab-btn" data-tab="ai-music-5">AI tracks 5</button>
       <button class="tab-btn" data-tab="ai-voice">AI Voices</button>
     </div>
 
@@ -375,6 +376,7 @@
     'ai-music-2': { prefix:'AIS2-', unit:'TRACK',    drop:'DROP AI TRACKS 2 FILES HERE', empty:'No AI tracks 2 yet — drop MP3 or WAV files above to begin.' },
     'ai-music-3': { prefix:'AIS3-', unit:'TRACK',    drop:'DROP AI TRACKS 3 FILES HERE', empty:'No AI tracks 3 yet — drop MP3 or WAV files above to begin.' },
     'ai-music-4': { prefix:'AIS3-', unit:'TRACK',    drop:'DROP AI TRACKS 4 FILES HERE', empty:'No AI tracks 4 yet — drop MP3 or WAV files above to begin.' },
+    'ai-music-5': { prefix:'AIS3-', unit:'TRACK',    drop:'DROP AI TRACKS 5 FILES HERE', empty:'No AI tracks 5 yet — drop MP3 or WAV files above to begin.' },
     'ai-voice': { prefix:'AIV-', unit:'VOICE',      drop:'DROP AI VOICE FILES HERE',    empty:'No AI voices yet — pick a group, then drop files above.' }
   };
   const VOICE_GROUPS = ['Design & Content', 'Voice Agents'];
@@ -382,6 +384,8 @@
   const AIS2_GENRES = ['Hip Hop', 'Jazz Hip Hop', 'Jazz', 'Drill', 'Trap', 'Drum and Bass', 'Jazz Drum and Bass', 'EDM', 'Pop'];
   // AI tracks 4: genre sections, in this order. Entries with no known genre fall into Other.
   const AIS4_GENRES = ['Hip Hop', 'R&B', 'Pop'];
+  // AI tracks 5: genre sections, in this order. Entries with no known genre fall into Other.
+  const AIS5_GENRES = ['Jazz Hip Hop', 'Drill', 'Trap', 'West Coast Funk', 'Boom Bap', 'Orchestral Hip Hop', 'Dance-Pop', 'Pop-Rock'];
   let voiceUploadGroup = VOICE_GROUPS[0];
   const collapsedCategories = new Set();
   let currentAudio = null;
@@ -1035,6 +1039,7 @@
     if(tab === 'ai-music-2') return { order: AIS2_GENRES.concat(['Other']), of: t => AIS2_GENRES.includes(t.genre) ? t.genre : 'Other' };
     if(tab === 'ai-music-3') return { order: AIS2_GENRES.concat(['Other']), of: t => AIS2_GENRES.includes(t.genre) ? t.genre : 'Other' };
     if(tab === 'ai-music-4') return { order: AIS4_GENRES.concat(['Other']), of: t => AIS4_GENRES.includes(t.genre) ? t.genre : 'Other' };
+    if(tab === 'ai-music-5') return { order: AIS5_GENRES.concat(['Other']), of: t => AIS5_GENRES.includes(t.genre) ? t.genre : 'Other' };
     return null;
   }
 
