@@ -975,7 +975,7 @@
   function renderTracks(){
     const q = $('searchInput').value.trim().toLowerCase();
     const inTab = manifest.tracks.filter(t => (t.type || 'music') === currentTab);
-    allTracks = inTab.slice().sort((a,b) => a.code.localeCompare(b.code));
+    allTracks = inTab.slice().sort((a,b) => a.code.localeCompare(b.code, undefined, { numeric: true }));
     const filtered = q
       ? allTracks.filter(t => t.title.toLowerCase().includes(q) || t.code.toLowerCase().includes(q))
       : allTracks;
@@ -1043,7 +1043,7 @@
   // Genre sections for the ElevenLabs tabs, in order of first appearance (code order).
   function genreOrderFor(tab){
     const seen = [];
-    ((manifest && manifest.tracks) || []).filter(t => t.type === tab).sort((a,b) => a.code.localeCompare(b.code))
+    ((manifest && manifest.tracks) || []).filter(t => t.type === tab).sort((a,b) => a.code.localeCompare(b.code, undefined, { numeric: true }))
       .forEach(t => { const g = t.genre || 'Other'; if(!seen.includes(g)) seen.push(g); });
     return seen;
   }
