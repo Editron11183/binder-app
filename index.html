@@ -330,6 +330,7 @@
       <button class="tab-btn" data-tab="ai-music-5">AI tracks 5</button>
       <button class="tab-btn" data-tab="ai-afrobeats-11labs">AI Afrobeats 11 Labs</button>
       <button class="tab-btn" data-tab="elevenlabs-beats">11 Labs Beats</button>
+      <button class="tab-btn" data-tab="ai-drum-and-bass">AI Drum and Bass Only</button>
       <button class="tab-btn" data-tab="ai-voice">AI Voices</button>
     </div>
 
@@ -385,6 +386,7 @@
     'ai-music-4': { prefix:'AIS3-', unit:'TRACK',    drop:'DROP AI TRACKS 4 FILES HERE', empty:'No AI tracks 4 yet — drop MP3 or WAV files above to begin.' },
     'ai-music-5': { prefix:'AIS3-', unit:'TRACK',    drop:'DROP AI TRACKS 5 FILES HERE', empty:'No AI tracks 5 yet — drop MP3 or WAV files above to begin.' },
     'ai-afrobeats-11labs': { prefix:'EL-', unit:'TRACK', drop:'DROP AI AFROBEATS 11 LABS FILES HERE', empty:'No AI Afrobeats 11 Labs tracks yet — drop MP3 or WAV files above to begin.', note:'Licensing: ElevenLabs Music — video, online and streaming use only. NOT licensed for radio or broadcast use.' },
+    'ai-drum-and-bass': { prefix:'AIS3-', unit:'TRACK', drop:'DROP AI DRUM AND BASS FILES HERE', empty:'No AI drum and bass tracks yet — drop MP3 or WAV files above to begin.' },
     'elevenlabs-beats': { prefix:'EL-', unit:'TRACK', drop:'DROP 11 LABS BEATS FILES HERE', empty:'No 11 Labs Beats yet — drop MP3 or WAV files above to begin.', note:'Licensing: ElevenLabs Music — video, online and streaming use only. NOT licensed for radio or broadcast use.' },
     'ai-voice': { prefix:'AIV-', unit:'VOICE',      drop:'DROP AI VOICE FILES HERE',    empty:'No AI voices yet — pick a group, then drop files above.' }
   };
@@ -1057,7 +1059,7 @@
     if(tab === 'ai-music-4') return { order: AIS4_GENRES.concat(['Other']), of: t => AIS4_GENRES.includes(t.genre) ? t.genre : 'Other' };
     if(tab === 'ai-music-5') return { order: AIS5_GENRES.concat(['Other']), of: t => AIS5_GENRES.includes(t.genre) ? t.genre : 'Other' };
     // ElevenLabs tabs: one collapsible section per genre, in order of first appearance (code order).
-    if(tab === 'ai-afrobeats-11labs' || tab === 'elevenlabs-beats') return { order: genreOrderFor(tab), of: t => t.genre || 'Other' };
+    if(tab === 'ai-afrobeats-11labs' || tab === 'elevenlabs-beats' || tab === 'ai-drum-and-bass') return { order: genreOrderFor(tab), of: t => t.genre || 'Other' };
     return null;
   }
 
