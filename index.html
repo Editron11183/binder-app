@@ -342,6 +342,7 @@
       <button class="tab-btn" data-tab="ai-ibiza">AI Ibiza Trance Techno Only</button>
       <button class="tab-btn" data-tab="ai-90s-hip-hop">AI 90s Hip Hop Only</button>
       <button class="tab-btn" data-tab="ai-modern-trap">AI Modern Trap Beats</button>
+      <button class="tab-btn" data-tab="ai-modern-pop">AI Modern Pop Beats</button>
       <button class="tab-btn" data-tab="ai-voice">AI Voices</button>
     </div>
 
@@ -400,6 +401,7 @@
     'ai-ibiza': { prefix:'AIS3-', unit:'TRACK', drop:'DROP AI IBIZA TRANCE TECHNO FILES HERE', empty:'No AI Ibiza trance or techno tracks yet — drop MP3 or WAV files above to begin.' },
     'ai-90s-hip-hop': { prefix:'AIS3-', unit:'TRACK', drop:'DROP AI 90S HIP HOP FILES HERE', empty:'No AI 90s hip hop tracks yet — drop MP3 or WAV files above to begin.' },
     'ai-modern-trap': { prefix:'AIS3-', unit:'TRACK', drop:'DROP AI MODERN TRAP FILES HERE', empty:'No AI modern trap beats yet — drop MP3 or WAV files above to begin.' },
+    'ai-modern-pop': { prefix:'AIS3-', unit:'TRACK', drop:'DROP AI MODERN POP FILES HERE', empty:'No AI modern pop beats yet — drop MP3 or WAV files above to begin.' },
     'ai-drum-and-bass': { prefix:'AIS3-', unit:'TRACK', drop:'DROP AI DRUM AND BASS FILES HERE', empty:'No AI drum and bass tracks yet — drop MP3 or WAV files above to begin.' },
     'elevenlabs-amapiano': { prefix:'EL-', unit:'TRACK', drop:'DROP ELEVENLABS AMAPIANO FILES HERE', empty:'No ElevenLabs Amapiano tracks yet — drop MP3 or WAV files above to begin.', note:'Licensing: ElevenLabs Music — video, online and streaming use only. NOT licensed for radio or broadcast use.' },
     'elevenlabs-hip-hop': { prefix:'EL-', unit:'TRACK', drop:'DROP ELEVENLABS HIP HOP FILES HERE', empty:'No ElevenLabs Hip Hop tracks yet — drop MP3 or WAV files above to begin.', note:'Licensing: ElevenLabs Music — video, online and streaming use only. NOT licensed for radio or broadcast use.' },
@@ -1084,7 +1086,7 @@
     if(tab === 'ai-music-4') return { order: AIS4_GENRES.concat(['Other']), of: t => AIS4_GENRES.includes(t.genre) ? t.genre : 'Other' };
     if(tab === 'ai-music-5') return { order: AIS5_GENRES.concat(['Other']), of: t => AIS5_GENRES.includes(t.genre) ? t.genre : 'Other' };
     // ElevenLabs tabs: one collapsible section per genre, in order of first appearance (code order).
-    if(tab === 'ai-afrobeats-11labs' || tab === 'elevenlabs-beats' || tab === 'ai-drum-and-bass' || tab === 'ai-ibiza' || tab === 'ai-90s-hip-hop' || tab === 'elevenlabs-amapiano' || tab === 'elevenlabs-hip-hop' || tab === 'ai-modern-trap') return { order: genreOrderFor(tab), of: t => t.genre || 'Other' };
+    if(tab === 'ai-afrobeats-11labs' || tab === 'elevenlabs-beats' || tab === 'ai-drum-and-bass' || tab === 'ai-ibiza' || tab === 'ai-90s-hip-hop' || tab === 'elevenlabs-amapiano' || tab === 'elevenlabs-hip-hop' || tab === 'ai-modern-trap' || tab === 'ai-modern-pop') return { order: genreOrderFor(tab), of: t => t.genre || 'Other' };
     return null;
   }
 
